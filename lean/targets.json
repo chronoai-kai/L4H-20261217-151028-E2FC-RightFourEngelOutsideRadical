@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-151028-E2FC-RightFourEngelOutsideRadical",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e76c02053c13b57a3995c792efa200e6c19e4eb0eabcbd94de1fe283f17b38ab",
+      "source": {
+        "revision": "a702a99ed216faf2d26726bbcb47a49230ce1237",
+        "path": "README.md",
+        "sha256": "d9a18ec416f45b88e7244d169761bb35999b8f9562ed1e7b0cbc0abe37916b1d",
+        "authors": [
+          "A. Abdollahi"
+        ],
+        "locator": "ConjectureBench, kourovka-main-17-010, statement.text, lines 1 and 2 before the signature",
+        "prior_credit": "A. Abdollahi posed Problem 17.10 in the Kourovka Notebook. The catalog entry is from Bespoke Labs. Abdollahi and Khosravi bound the nilpotency class of the normal closure under additional assumptions."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does some group $G$ contain a right 4-Engel element $a$ outside its Hirsch–Plotkin radical?",
+          "title": "A right 4-Engel element outside the Hirsch–Plotkin radical",
+          "value": "Can the right 4-Engel identity hold while finitely many conjugates of the element generate a group that is not nilpotent?"
+        },
+        "zh": {
+          "statement": "是否存在群 $G$ 和右 4-Engel 元 $a$，使 $a$ 不属于 $G$ 的 Hirsch–Plotkin 根？",
+          "title": "Hirsch–Plotkin 根之外的右 4-Engel 元",
+          "value": "满足右 4-Engel 条件的元素，能否有有限多个共轭元生成一个非幂零群？"
+        }
+      }
+    }
+  }
 }
