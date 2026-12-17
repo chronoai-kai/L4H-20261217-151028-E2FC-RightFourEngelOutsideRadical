@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "若大群有见证，非幂零的有限生成子群由有限多个共轭元支撑，取原元素和共轭所需元素生成的可数子群即可。",
+      "clause": "group",
+      "conclusion": "同一元素必须满足交换子等式和根之外的条件。",
+      "definitions": "乘法、逆元和单位元由同一个群结构提供。",
+      "dependencies": "有限个生成元的字集可数，所取子群可以搬到小类型。",
+      "hypotheses": "不限制群的阶、生成元数目或扭元的存在性。",
+      "nonvacuity": "平凡群可作量化对象，但其中的元素不能避开根。",
+      "quantifiers": "先选择一个群及其运算，再在该群内取一个固定元素。",
+      "scope_and_credit": "题本第十七期第十问的群没有其他结构限制。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零次返回首元，若第二元为单位元则一次起恒为单位元。",
+      "clause": "word",
+      "conclusion": "递推一次是普通交换子，反复四次得到四次迭代交换子。",
+      "definitions": "从首个输入出发，每步按前项的逆、次元的逆、前项和次元的顺序相乘。",
+      "dependencies": "递归调用只取前一个自然数指标，乘法顺序与综述首页一致。",
+      "hypotheses": "运算只用群公理，没有默认两个输入可以交换。",
+      "nonvacuity": "在非交换群可选不交换的输入使第一次结果非平凡。",
+      "quantifiers": "递归对每个自然数指标及群中两个输入给出群元素。",
+      "scope_and_credit": "本项落实原问题中四次恩格尔条件使用的交换子约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取测试元为所选元素本身时，第一次交换子即消失。",
+      "clause": "direction",
+      "conclusion": "第四次结果须等于单位元，每个测试元都须通过。",
+      "definitions": "首位是被检验的元素，右侧四个位置都用同一个任意元。",
+      "dependencies": "把递归函数的首参数固定才能得到综述首页的右侧约定。",
+      "hypotheses": "四次是固定上界，未将次数改成依赖测试元的存在量。",
+      "nonvacuity": "交换群的全部元素满足此项，仍要另查根的条件。",
+      "quantifiers": "元素选定之后，测试变量遍历整个群且在四次运算中保持相同。",
+      "scope_and_credit": "与原问题的右四次条件相符，未交换所选元素和测试元的位置。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集生成平凡子群，单元素生成循环群，两者都幂零。",
+      "clause": "radical",
+      "conclusion": "必须对所有有限子集成立才得到整个正规闭包的局部幂零性。",
+      "definitions": "有限子集所生成的子群幂零正是局部幂零的定义。",
+      "dependencies": "子群生成操作在给定群中进行，幂零谓词作用于生成子群。",
+      "hypotheses": "幂零类可以随有限子集改变，没有要求统一的上界。",
+      "nonvacuity": "非幂零的有限生成群取其生成集即可使局部判据失败。",
+      "quantifiers": "对正规闭包内部的每一个有限子集分别检验生成子群。",
+      "scope_and_credit": "综述第四页用最大局部幂零正规子群刻画所问的根。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "仅仅正规闭包整体不幂零还不能断定元素在根外。",
+      "clause": "outside",
+      "conclusion": "反向若正规闭包局部幂零，因其正规性便包含于根，元素也在根内。",
+      "definitions": "单元素正规闭包是包含该元素的最小正规子群。",
+      "dependencies": "每个闭包元素只需有限个共轭元及其逆，有限见证可以合并这些生成元。",
+      "hypotheses": "元素若在根内，则其正规闭包包含于根，局部幂零性对子群遗传。",
+      "nonvacuity": "中心元的正规闭包是循环群，所以不能提供所求见证。",
+      "quantifiers": "否定全体有限子集的检验，等价于存在一个生成非幂零子群的有限集。",
+      "scope_and_credit": "原问题要求不属于根，否定施加于整个局部性质，方向一致。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5e1567393951c3cbf543d0b68a3a38374f8cb3d75275bb59278bec0945310500",
+  "repository": "lean4human/L4H-20261217-151028-E2FC-RightFourEngelOutsideRadical",
+  "reviewer_operation": "site-review-ONdRWv9SdeVyy47ytU_s9Xr6zxkWAIELBz-ElpN_LYw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原记录只有一个问题。五处片段依次确定群和元素的存在量词、交换子递归、全群右四次条件、局部幂零判据及正规闭包的否定。正规闭包与最大的局部幂零正规子群之间的包含关系给出双向对应。",
+  "source_digest": "d9a18ec416f45b88e7244d169761bb35999b8f9562ed1e7b0cbc0abe37916b1d",
+  "target_id": "proposition"
+}
