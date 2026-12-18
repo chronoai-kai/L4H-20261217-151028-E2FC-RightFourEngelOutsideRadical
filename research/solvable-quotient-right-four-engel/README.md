@@ -8,7 +8,7 @@ From `lean/environment`, after preparing the pinned Mathlib dependencies, run th
 
 ```sh
 build=$(mktemp -d)
-lake env lean --trust=0 -DwarningAsError=true -o "$build/Target.olean" ../targets/proposition/Target.lean
+lake env lean --root=../targets/proposition --trust=0 -DwarningAsError=true -o "$build/Target.olean" ../targets/proposition/Target.lean
 lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --trust=0 -DwarningAsError=true "$2"' sh \
   "$build" ../../research/solvable-quotient-right-four-engel/SolvableKernel.lean
 ```
