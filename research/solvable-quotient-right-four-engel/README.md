@@ -14,3 +14,11 @@ lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --trust=0 -DwarningAsError=true "
 ```
 
 The two printed declarations depend on `propext`, `Classical.choice`, and `Quot.sound`.
+
+## Maximal quotient for a fixed family of conjugates
+
+`MaximalQuotient.lean` proves that if the frozen right four-Engel proposition holds, then it has a witness with a finite family of conjugates whose subgroup is nonnilpotent and whose image generates a nilpotent subgroup in every proper quotient. The marked element retains the right four-Engel identity. The assertion concerns the chosen finite family.
+
+For any fixed finite set of generators, the finite commutator test detects a nilpotent image at any prescribed class. If the image becomes nilpotent after quotienting by the join of a chain of normal subgroups, the relevant finite commutator set is already contained in some member of the chain. Zorn's lemma therefore supplies a maximal kernel among those whose quotients keep the subgroup nonnilpotent. Normal subgroups of the quotient pull back to larger kernels, giving the claimed property. The finite commutator test is due to wanghuan-520 and is included with attribution in `FiniteCommutators.lean`. The finite-conjugate reduction is in `Resolution.lean`. [Finite commutator criterion](https://github.com/lean4human/L4H-20261217-151028-E2FC-RightFourEngelOutsideRadical/pull/3#issuecomment-7846488848)
+
+With the same frozen target and toolchain, compile `FiniteCommutators.lean` and `Resolution.lean` to objects on the Lean search path, then compile `MaximalQuotient.lean` with `--trust=0 -DwarningAsError=true`. Both new declarations use `propext`, `Classical.choice`, and `Quot.sound`. The original existence question remains open.
