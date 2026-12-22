@@ -101,7 +101,48 @@ theorem exists_quotient_minimal_witness (witness : wishpool_target_prop) :
     refine Group.mem_conjugatesOfSet_iff.mpr ⟨f a, by simp, isConj_iff.mpr ⟨f g, ?_⟩⟩
     simpa only [map_mul, map_inv] using congrArg f hg
 
+
+/-- Once all commutators of one length land in a normal subgroup,
+all longer commutators land there as well. -/
+private theorem commWords_subset_normal_of_le {G : Type*} [Group G]
+    {t : Set G} {N : Subgroup G} [N.Normal] {n m : ℕ} (depth : n ≤ m)
+    (contained : commWords t n ⊆ N) : commWords t m ⊆ N := by
+  induction m, depth using Nat.le_induction with
+  | base => exact contained
+  | succ m _ ih =>
+    rintro _ ⟨⟨a, b⟩, ⟨ha, _⟩, rfl⟩
+    exact commutator_mem_commutator (ih ha) (mem_top b) |>
+      (commutator_le_left N ⊤)
+
+/-- In a quotient-minimal witness, any two nontrivial normal subgroups
+have a nontrivial intersection. -/
+theorem quotient_minimal_normal_inf_ne_bot {G : Type*} [Group G] (t : Set G)
+    (obstruction : ¬ Group.IsNilpotent (closure t))
+    (nilpotent_images : ∀ (M : Subgroup G) (_ : M.Normal), M ≠ ⊥ →
+      Group.IsNilpotent (closure ((QuotientGroup.mk' M) '' t)))
+    {A B : Subgroup G} [A.Normal] [B.Normal] (a_nontrivial : A ≠ ⊥) (b_nontrivial : B ≠ ⊥) :
+    A ⊓ B ≠ ⊥ := by
+  intro trivial
+  obtain ⟨a, ha⟩ := (nilpotent_image_iff_commWords (QuotientGroup.mk' A) t).1
+    (nilpotent_images A inferInstance a_nontrivial)
+  obtain ⟨b, hb⟩ := (nilpotent_image_iff_commWords (QuotientGroup.mk' B) t).1
+    (nilpotent_images B inferInstance b_nontrivial)
+  have ha' : commWords t a ⊆ A := by simpa only [QuotientGroup.ker_mk'] using ha
+  have hb' : commWords t b ⊆ B := by simpa only [QuotientGroup.ker_mk'] using hb
+  have simultaneous : commWords t (max a b) ⊆ A ⊓ B := fun _ hx =>
+    ⟨commWords_subset_normal_of_le (le_max_left _ _) ha' hx,
+      commWords_subset_normal_of_le (le_max_right _ _) hb' hx⟩
+  have annihilated : commWords t (max a b) ⊆ (MonoidHom.id G).ker := by
+    rw [MonoidHom.ker_id, ← trivial]
+    exact simultaneous
+  have nilpotent := (nilpotent_image_iff_commWords (MonoidHom.id G) t).2 ⟨_, annihilated⟩
+  have image : (MonoidHom.id G) '' t = t := by ext x; simp
+  rw [image] at nilpotent
+  exact obstruction nilpotent
+
 end RightFourEngel
 
 #print axioms RightFourEngel.exists_maximal_nonnilpotent_image
 #print axioms RightFourEngel.exists_quotient_minimal_witness
+
+#print axioms RightFourEngel.quotient_minimal_normal_inf_ne_bot
